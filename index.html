@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Auto Editor Pro - Full Automatic Editing</title>
+    <title>AI Auto Editor Pro - Fixed</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -19,6 +19,7 @@
             --accent: #06b6d4;
             --success: #22c55e;
             --warning: #eab308;
+            --danger: #ef4444;
             --dark: #0f172a;
             --darker: #020617;
             --card: #1e293b;
@@ -33,6 +34,7 @@
             color: var(--text);
             min-height: 100vh;
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
         .bg-animation {
@@ -44,14 +46,7 @@
             z-index: -1;
             background: 
                 radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%);
-            animation: bgPulse 8s ease-in-out infinite;
-        }
-
-        @keyframes bgPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
         }
 
         .header {
@@ -61,7 +56,7 @@
             padding: 1rem 2rem;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -69,7 +64,7 @@
 
         .logo {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
@@ -79,7 +74,7 @@
         .nav-tabs {
             display: flex;
             gap: 0.5rem;
-            background: rgba(30, 41, 59, 0.5);
+            background: rgba(30, 41, 59, 0.8);
             padding: 0.5rem;
             border-radius: 1rem;
             border: 1px solid var(--border);
@@ -94,21 +89,27 @@
             border-radius: 0.75rem;
             transition: all 0.3s;
             font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            font-size: 0.95rem;
+            pointer-events: auto;
         }
 
-        .nav-tab:hover, .nav-tab.active {
+        .nav-tab:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--text);
+        }
+
+        .nav-tab.active {
             background: var(--primary);
             color: white;
             box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
         }
 
         .container {
-            max-width: 1600px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 2rem;
+            position: relative;
+            z-index: 10;
         }
 
         .tab-content {
@@ -128,67 +129,47 @@
         .card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            margin-bottom: 2rem;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
             position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
         }
 
         .card-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
+            color: var(--text);
         }
 
         .btn {
-            padding: 1rem 2rem;
+            padding: 0.75rem 1.5rem;
             border: none;
-            border-radius: 0.75rem;
+            border-radius: 0.5rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            pointer-events: auto;
+            position: relative;
+            z-index: 100;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
-        }
-
-        .btn-magic {
-            background: linear-gradient(135deg, var(--secondary), #db2777);
-            color: white;
-            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
-            animation: glow 2s infinite;
-            font-size: 1.1rem;
-            padding: 1.2rem 2.5rem;
-        }
-
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4); }
-            50% { box-shadow: 0 4px 30px rgba(236, 72, 153, 0.7); }
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
         }
 
         .btn-success {
@@ -196,14 +177,42 @@
             color: white;
         }
 
+        .btn-magic {
+            background: linear-gradient(135deg, var(--secondary), #db2777);
+            color: white;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            animation: pulse 2s infinite;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); }
+        }
+
+        .btn-load {
+            background: linear-gradient(135deg, var(--accent), #0891b2);
+            color: white;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .form-label {
@@ -211,113 +220,107 @@
             margin-bottom: 0.5rem;
             font-weight: 600;
             color: var(--text);
+            font-size: 0.9rem;
         }
 
-        .form-input, .form-select, .form-textarea {
+        .form-input, .form-select {
             width: 100%;
-            padding: 1rem;
+            padding: 0.75rem;
             background: var(--darker);
-            border: 1px solid var(--border);
-            border-radius: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
             color: var(--text);
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: all 0.3s;
+            pointer-events: auto;
         }
 
-        .form-input:focus, .form-select:focus, .form-textarea:focus {
+        .form-input:focus, .form-select:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
         }
 
         .upload-zone {
-            border: 2px dashed var(--border);
+            border: 3px dashed var(--border);
             border-radius: 1rem;
-            padding: 3rem;
+            padding: 3rem 2rem;
             text-align: center;
             background: rgba(30, 41, 59, 0.5);
             transition: all 0.3s;
             cursor: pointer;
             position: relative;
+            pointer-events: auto;
         }
 
         .upload-zone:hover {
             border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.05);
+            background: rgba(99, 102, 241, 0.1);
         }
 
-        .upload-zone input {
-            display: none;
+        .upload-zone input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
         }
 
-        .drive-link-section {
-            background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(52, 168, 83, 0.1));
-            border: 2px solid #4285f4;
-            border-radius: 1rem;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
+        .drive-links-container {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
         }
 
-        .link-row {
+        .drive-link-row {
             display: flex;
             gap: 0.5rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             align-items: center;
+            background: var(--darker);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .link-number {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .link-type {
+            width: 140px;
+            flex-shrink: 0;
         }
 
         .link-input {
             flex: 1;
         }
 
-        .link-type {
-            min-width: 150px;
-        }
-
-        .add-link-btn {
-            background: var(--success);
-            color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-        }
-
-        .add-link-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
-        }
-
-        .remove-link-btn {
-            background: #ef4444;
-            color: white;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
         .video-preview {
             width: 100%;
             aspect-ratio: 16/9;
             background: var(--darker);
-            border-radius: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
             overflow: hidden;
-            border: 1px solid var(--border);
+            display: none;
+            border: 2px solid var(--border);
+        }
+
+        .video-preview.active {
+            display: block;
         }
 
         .video-preview video {
@@ -326,108 +329,41 @@
             object-fit: cover;
         }
 
-        .analysis-panel {
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .material-card {
             background: var(--darker);
-            border-radius: 1rem;
-            padding: 2rem;
-            margin-top: 2rem;
-            border: 1px solid var(--border);
-            max-height: 600px;
-            overflow-y: auto;
-        }
-
-        .step-card {
-            background: var(--card);
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem;
-            margin: 1rem 0;
-            border-radius: 0 0.75rem 0.75rem 0;
-            position: relative;
-        }
-
-        .step-number {
-            position: absolute;
-            left: -15px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 30px;
-            height: 30px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .software-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(99, 102, 241, 0.2);
-            color: var(--primary);
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            margin: 0.25rem;
-            border: 1px solid rgba(99, 102, 241, 0.3);
-        }
-
-        .timeline-container {
-            background: var(--darker);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-top: 2rem;
-            border: 1px solid var(--border);
-            overflow-x: auto;
-        }
-
-        .timeline-track {
-            display: flex;
-            gap: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
             padding: 1rem;
-            background: rgba(30, 41, 59, 0.5);
-            border-radius: 0.5rem;
-            margin-bottom: 0.5rem;
-            min-width: max-content;
-            position: relative;
-        }
-
-        .timeline-label {
-            position: absolute;
-            left: -80px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            width: 70px;
-        }
-
-        .timeline-clip {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            white-space: nowrap;
-            position: relative;
+            text-align: center;
             transition: all 0.3s;
-            font-size: 0.9rem;
         }
 
-        .timeline-clip:hover {
-            transform: scale(1.05);
-            z-index: 10;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        .material-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
         }
 
-        .timeline-clip.transition {
-            background: linear-gradient(135deg, var(--secondary), #db2777);
+        .material-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
         }
 
-        .timeline-clip.effect {
-            background: linear-gradient(135deg, var(--accent), #0891b2);
+        .material-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .material-count {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
         }
 
         .progress-container {
@@ -436,19 +372,18 @@
         }
 
         .progress-bar {
-            height: 12px;
+            height: 20px;
             background: var(--darker);
-            border-radius: 6px;
+            border-radius: 10px;
             overflow: hidden;
-            position: relative;
+            border: 1px solid var(--border);
         }
 
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
             width: 0%;
-            transition: width 0.5s;
-            position: relative;
+            transition: width 0.5s ease;
             background-size: 200% 100%;
             animation: gradientMove 2s linear infinite;
         }
@@ -458,112 +393,22 @@
             100% { background-position: 200% 0%; }
         }
 
-        .progress-text {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 0.75rem;
-            font-size: 1rem;
-            color: var(--text);
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .status-processing {
-            background: rgba(234, 179, 8, 0.2);
-            color: var(--warning);
-        }
-
-        .status-done {
-            background: rgba(34, 197, 94, 0.2);
-            color: var(--success);
-        }
-
-        .chat-message {
-            margin-bottom: 1.5rem;
-            display: flex;
-            gap: 1rem;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .chat-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            flex-shrink: 0;
-            font-size: 1.2rem;
-        }
-
-        .chat-content {
-            background: var(--card);
-            padding: 1.25rem;
-            border-radius: 1rem;
-            border-top-left-radius: 0.25rem;
-            max-width: 90%;
+        .analysis-content {
+            background: var(--darker);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            max-height: 600px;
+            overflow-y: auto;
             line-height: 1.8;
         }
 
-        .chat-content h3 {
-            color: var(--accent);
-            margin: 1rem 0 0.5rem 0;
-            font-size: 1.2rem;
-        }
-
-        .chat-content ul, .chat-content ol {
-            margin: 0.5rem 0;
-            padding-left: 1.5rem;
-        }
-
-        .chat-content li {
-            margin: 0.5rem 0;
-        }
-
-        .chat-content code {
-            background: rgba(0,0,0,0.3);
-            padding: 0.2rem 0.5rem;
-            border-radius: 0.25rem;
-            font-family: monospace;
-            color: var(--accent);
-        }
-
-        .download-section {
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(22, 163, 74, 0.1));
-            border: 2px solid var(--success);
-            border-radius: 1rem;
-            padding: 2rem;
-            text-align: center;
-            margin-top: 2rem;
-        }
-
-        .loader {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255,255,255,.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .step-box {
+            background: var(--card);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 0.75rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
         }
 
         .toast {
@@ -572,13 +417,13 @@
             right: 2rem;
             background: var(--card);
             border: 1px solid var(--border);
-            padding: 1rem 2rem;
-            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             display: none;
             align-items: center;
-            gap: 1rem;
-            z-index: 2000;
+            gap: 0.75rem;
+            z-index: 9999;
             animation: slideUp 0.3s ease;
         }
 
@@ -591,27 +436,37 @@
             display: flex;
         }
 
-        .hidden { display: none !important; }
-
-        .materials-preview {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
         }
 
-        .material-item {
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
             background: var(--darker);
-            border: 1px solid var(--border);
-            border-radius: 0.75rem;
-            padding: 1rem;
-            text-align: center;
-            font-size: 0.85rem;
         }
 
-        .material-item .icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
         }
     </style>
 </head>
@@ -619,59 +474,158 @@
     <div class="bg-animation"></div>
 
     <header class="header">
-        <div class="logo">AI AUTO EDITOR PRO</div>
+        <div class="logo">⚡ AI AUTO EDITOR</div>
         <nav class="nav-tabs">
-            <button class="nav-tab active" onclick="switchTab('auto-edit')">
-                <span>✨</span> Auto Edit
-            </button>
-            <button class="nav-tab" onclick="switchTab('analysis')">
-                <span>📊</span> Analysis
-            </button>
-            <button class="nav-tab" onclick="switchTab('timeline')">
-                <span>🎬</span> Timeline
-            </button>
+            <button class="nav-tab active" onclick="showTab('edit')">✨ Auto Edit</button>
+            <button class="nav-tab" onclick="showTab('analysis')">📊 Analysis</button>
+            <button class="nav-tab" onclick="showTab('result')">🎬 Result</button>
         </nav>
-        <div style="color: var(--success); font-weight: 600;">
-            <span>●</span> API Active
+        <div style="color: var(--success); font-size: 0.9rem;">
+            ● API Ready
         </div>
     </header>
 
     <div class="container">
-        <!-- Auto Edit Main Tab -->
-        <div id="auto-edit" class="tab-content active">
+        <!-- EDIT TAB -->
+        <div id="edit-tab" class="tab-content active">
             <div class="grid-2">
-                <!-- Left: Video Upload & Settings -->
+                <!-- LEFT: Video Upload -->
                 <div>
                     <div class="card">
-                        <h2 class="card-title"><span>🎥</span> Apni Video Upload Karein</h2>
-                        <div class="upload-zone" onclick="document.getElementById('mainVideo').click()">
-                            <input type="file" id="mainVideo" accept="video/*" onchange="handleMainVideo(this)">
-                            <div style="font-size: 4rem; margin-bottom: 1rem;">📤</div>
-                            <div style="font-size: 1.2rem; color: var(--text-muted);">Video Yahan Drop Karein Ya Click Karein</div>
-                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">MP4, MOV, AVI (Max 2GB)</div>
-                        </div>
-
-                        <div class="video-preview" id="videoPreview" style="display: none; margin-top: 1.5rem;">
-                            <video id="previewPlayer" controls></video>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <h2 class="card-title"><span>⚙️</span> Editing Settings</h2>
+                        <h2 class="card-title">📤 Video Upload Karein</h2>
                         
-                        <div class="form-group">
+                        <div class="upload-zone" id="uploadZone">
+                            <input type="file" id="videoInput" accept="video/*" onchange="handleVideoUpload(event)">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
+                            <div style="font-size: 1.1rem; margin-bottom: 0.5rem;">Click Ya Drop Karein</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">MP4, MOV, AVI (Max 500MB)</div>
+                        </div>
+
+                        <div class="video-preview" id="videoPreview">
+                            <video id="videoPlayer" controls></video>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 1rem;">
                             <label class="form-label">Video Type</label>
                             <select class="form-select" id="videoType">
                                 <option value="auto">🔍 Auto Detect</option>
                                 <option value="vlog">📹 Vlog</option>
                                 <option value="gaming">🎮 Gaming</option>
                                 <option value="reels">📱 Instagram Reels</option>
-                                <option value="youtube">🎬 YouTube Video</option>
+                                <option value="youtube">🎬 YouTube</option>
                                 <option value="tutorial">📚 Tutorial</option>
-                                <option value="cinematic">🎞️ Cinematic</option>
                             </select>
                         </div>
+                    </div>
 
+                    <div class="card">
+                        <h2 class="card-title">⚙️ Settings</h2>
                         <div class="form-group">
-                            <label class="form-label">Edit Intensity</label>
-                            <input type="
+                            <label class="form-label">Edit Style</label>
+                            <select class="form-select" id="editStyle">
+                                <option value="smooth">Smooth & Cinematic</option>
+                                <option value="fast">Fast & Energetic</option>
+                                <option value="dynamic">Dynamic Mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quality</label>
+                            <select class="form-select" id="quality">
+                                <option value="1080">1080p Full HD</option>
+                                <option value="4k">4K Ultra HD</option>
+                                <option value="720">720p HD</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Drive Links -->
+                <div>
+                    <div class="card">
+                        <h2 class="card-title">☁️ Drive Materials (15 Slots)</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
+                            Har slot mein alag type ka material daalein
+                        </p>
+
+                        <div class="drive-links-container" id="driveLinksContainer">
+                            <!-- 15 Links will be generated here -->
+                        </div>
+
+                        <button class="btn btn-load" onclick="loadAllMaterials()">
+                            <span>🔄</span> Load All Materials
+                        </button>
+
+                        <div class="materials-grid" id="materialsGrid" style="display: none;">
+                            <!-- Loaded materials show here -->
+                        </div>
+                    </div>
+
+                    <button class="btn btn-magic" onclick="startAnalysis()">
+                        <span>🚀</span> START FULL ANALYSIS & EDIT
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container" id="progressArea">
+                <div class="card">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span id="progressText">Starting...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANALYSIS TAB -->
+        <div id="analysis-tab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">📋 Complete Analysis Report</h2>
+                <div class="analysis-content" id="analysisContent">
+                    <p style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                        Analysis yahan dikhayi dega...<br>
+                        Pehle Edit tab mein video upload karein
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT TAB -->
+        <div id="result-tab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">🎬 Edited Video</h2>
+                <div id="resultArea" style="text-align: center; padding: 3rem;">
+                    <p style="color: var(--text-muted);">Edit complete hone ke baad video yahan dikhega</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Message</span>
+    </div>
+
+    <script>
+        // API Config
+        const API_KEY = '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';
+        const MODEL = 'stepfun/step-3.5-flash:free';
+        
+        let currentVideo = null;
+        let materialsLoaded = false;
+
+        // Initialize 15 Drive Links
+        const materialTypes = [
+            { id: 1, type: 'transitions', name: '🎬 Transitions', icon: '🎬' },
+            { id: 2, type: 'luts', name: '🎨 LUTs/Color', icon: '🎨' },
+            { id: 3, type: 'music', name: '🎵 Background Music', icon: '🎵' },
+            { id: 4, type: 'sfx', name: '🔊 Sound Effects', icon: '🔊' },
+            { id: 5, type: 'titles', name: '📝 Titles/Text', icon: '📝' },
+            { id: 6, type: 'overlays', name: '🖼️ Overlays', icon: '🖼️' },
+            { id: 7, type: 'effects', name: '✨ VFX Effects', icon: '✨' },
+            { id: 8, type: 'stock', name: '📹 Stock Footage', icon: '📹' },
+            { id: 9, type: 'intros', name: '🎪 Intros/Outros', icon: '🎪' },
+            { id: 10, type: 'lowerthirds', name: 
